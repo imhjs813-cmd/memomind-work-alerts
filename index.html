@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>Work Alerts</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="plugin.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Work Alerts</h1>
+      <p class="sub">Approve or snooze work alerts from your glasses. Demo data only.</p>
+      <p id="status" role="status">Connecting to the host...</p>
+    </header>
+
+    <section aria-labelledby="queue-h">
+      <h2 id="queue-h">Queue <span id="open-count"></span></h2>
+      <ol id="queue"></ol>
+      <div class="row">
+        <button id="approve" type="button" disabled>Approve</button>
+        <button id="snooze" type="button" disabled>Snooze</button>
+        <button id="next" type="button" disabled>Next</button>
+      </div>
+      <p class="hint">Glasses: click = approve, double = snooze, hold = next.</p>
+    </section>
+
+    <section aria-labelledby="add-h">
+      <h2 id="add-h">Add alert</h2>
+      <form id="add-form">
+        <label>Type
+          <select id="kind">
+            <option>APPROVAL</option><option>SHIPMENT</option><option>TASK DONE</option>
+          </select>
+        </label>
+        <label>Title <input id="title" maxlength="60" required></label>
+        <label>Detail <input id="detail" maxlength="160"></label>
+        <button id="add" type="submit" disabled>Add and show on glasses</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="log-h">
+      <h2 id="log-h">Decisions</h2>
+      <ul id="log"></ul>
+      <button id="reset" type="button" disabled>Reset demo data</button>
+    </section>
+  </main>
+</body>
+</html>
